@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArchWay: Путь в Linux — Лендинг образовательной платформы</title>
+<style>
+:root{--bg:#0D1117;--alt:#161B22;--green:#39D353;--blue:#58A6FF;--text:#E6EDF3;--muted:#8B949E;--border:#30363D}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+h1,h2,h3{font-weight:700;line-height:1.2}
+h1{font-size:clamp(2rem,5.5vw,3.25rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3.5vw,2.25rem)}
+h3{font-size:1.25rem}
+.lead{color:var(--muted);font-size:1.125rem}
+.sec-head{margin-bottom:16px}
+.sec-head h2{margin-bottom:12px}
+.sec-sub{color:var(--muted);max-width:620px}
+code{font-family:"Courier New",Consolas,monospace;color:var(--green)}
+.g{color:var(--green)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,17,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{max-width:1120px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.logo{font-size:1.3rem;font-weight:700;color:var(--text)}
+.logo b{color:var(--green)}
+.nav-links{display:none}
+.nav-links.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--border);padding:8px 20px 16px}
+.nav-links a{color:var(--muted);font-size:.9rem;font-weight:500;padding:8px 0;display:block}
+.nav-links a:hover{color:var(--green);text-decoration:none}
+.nav-links .cta{font-size:.85rem;font-weight:600;color:var(--green);border:1px solid rgba(57,211,83,.45);border-radius:8px;padding:6px 12px}
+.burger{display:block;background:none;border:1px solid var(--border);border-radius:8px;color:var(--text);padding:8px 10px;cursor:pointer}
+.burger .b{display:block;width:16px;height:2px;background:var(--text);margin:2.5px 0}
+
+.hero{padding:150px 0 88px;background:radial-gradient(70% 60% at 75% 10%,rgba(88,166,255,.10),transparent 60%),radial-gradient(60% 55% at 15% 0%,rgba(57,211,83,.08),transparent 60%),var(--bg)}
+.hero-grid{display:grid;gap:44px;align-items:center}
+.hero h1 .g{color:var(--green)}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:600;font-size:1rem;border:1px solid transparent;cursor:pointer}
+.btn:hover{text-decoration:none}
+.btn-p{background:linear-gradient(135deg,var(--green),var(--blue));color:#05130A}
+.btn-g{border-color:var(--border);color:var(--text);background:transparent}
+
+.terminal{background:var(--alt);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.terminal-bar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--border)}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot-r{background:#FF5F57}.dot-y{background:#FEBC2E}.dot-g{background:#28C840}
+.terminal-title{margin-left:6px;font-family:"Courier New",Consolas,monospace;font-size:.72rem;color:var(--muted)}
+.terminal-body{padding:18px;font-family:"Courier New",Consolas,monospace;font-size:.8rem;line-height:1.8}
+.t-line{display:block;white-space:pre-wrap;word-break:break-word}
+.t-c{color:var(--text)}
+.t-g{color:var(--green)}
+.t-m{color:var(--muted)}
+
+.ticks{margin-top:28px;list-style:none;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:26px}
+.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;background:var(--green);border-radius:50%}
+
+.stats{display:grid;gap:16px;margin-top:56px}
+.stat{background:var(--alt);border:1px solid var(--border);border-radius:16px;padding:24px}
+.stat .num{font-size:2.25rem;font-weight:700;color:var(--green);line-height:1.1}
+.stat .lbl{font-size:.95rem;margin-top:8px}
+.stat .src{margin-top:8px;font-size:.72rem;color:var(--muted);font-family:"Courier New",Consolas,monospace}
+
+.cards{display:grid;gap:20px;margin-top:48px}
+.card{background:var(--alt);border:1px solid var(--border);border-radius:16px;padding:28px}
+.card h3{margin-bottom:10px}
+.card p{color:var(--muted)}
+
+.steps{display:grid;gap:20px;margin-top:48px}
+.step{background:var(--alt);border:1px solid var(--border);border-radius:16px;padding:28px}
+.step .n{font-size:1.9rem;font-weight:700;color:var(--green)}
+.step h3{margin:10px 0 8px}
+.step p{color:var(--muted)}
+
+.fcards{display:grid;gap:20px;margin-top:48px}
+.fcard{background:var(--alt);border:1px solid var(--border);border-radius:16px;padding:28px}
+
+.tabs{display:flex;gap:8px;margin:36px 0 24px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid var(--border);border-radius:10px;color:var(--muted);padding:10px 18px;font-weight:600;font-size:.9rem;cursor:pointer}
+.tab.active{background:rgba(57,211,83,.12);border-color:rgba(57,211,83,.5);color:var(--green)}
+.panel{display:none}
+.panel.active{display:block}
+.ex{margin-bottom:40px}
+.ex h3{margin-bottom:12px}
+.ex .q{margin-bottom:16px}
+pre{background:var(--alt);border:1px solid var(--border);border-radius:12px;padding:18px;overflow-x:auto;font-family:"Courier New",Consolas,monospace;font-size:.82rem;line-height:1.7}
+.ex-pl{margin-top:14px;color:var(--muted)}
+
+.cta{padding:104px 0;background:radial-gradient(50% 70% at 50% 0%,rgba(57,211,83,.09),transparent 65%),var(--bg)}
+.cta-box{max-width:720px;margin:0 auto;background:rgba(22,27,34,.75);border:1px solid var(--border);border-radius:16px;padding:48px 26px;text-align:center}
+.cta-box h2{margin-bottom:14px}
+.cta-box>p{margin-bottom:28px}
+.input{width:100%;min-height:96px;background:var(--bg);border:1px solid var(--border);border-radius:12px;color:var(--text);padding:14px 16px;font-family:"Courier New",Consolas,monospace;font-size:.9rem;resize:vertical}
+.input:focus{outline:none;border-color:var(--green)}
+.cta-btn{margin-top:16px;width:100%}
+.form-note{margin-top:16px;font-size:.85rem;color:var(--muted)}
+.form-err{margin-top:12px;font-size:.85rem;color:#FF7B72;display:none}
+.limits{margin-top:32px;border-left:3px solid var(--green);background:var(--alt);border-radius:12px;padding:18px 20px;text-align:left}
+.limits p{color:var(--muted);font-size:.9rem}
+
+footer{border-top:1px solid var(--border);padding:36px 0}
+footer p{color:var(--muted);font-size:.85rem}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(min-width:768px){
+  section{padding:104px 0}
+  .hero{padding:170px 0 104px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:64px}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .fcards{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:flex;gap:20px}
+  .burger{display:none}
+}
+@media(min-width:1024px){
+  .fcards{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">Arch<b>Way</b></a>
+    <nav class="nav-links" id="nav">
+      <a href="#problem">Проблема</a>
+      <a href="#solution">Решение</a>
+      <a href="#how">Как это работает</a>
+      <a href="#features">Возможности</a>
+      <a href="#examples">Примеры</a>
+      <a href="#cta" class="cta">Начать</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню"><span class="b"></span><span class="b"></span><span class="b"></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1>Linux без страха. <span class="g">Учись</span> на практике, а не на ошибках.</h1>
+        <p class="lead">ArchWay — интерактивная платформа для изучения Linux через встроенный тренажёр командной строки. Вводишь команду — видишь результат. Без риска сломать реальную систему.</p>
+        <ul class="ticks">
+          <li>Безопасный тренажёр: ничего не сломается</li>
+          <li>Персональный путь обучения под твой уровень</li>
+          <li>Геймификация: очки опыта, достижения, уровни</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-p" href="#cta">Попробовать бесплатно</a>
+          <a class="btn btn-g" href="#examples">Посмотреть пример ↓</a>
+        </div>
+      </div>
+      <div class="terminal reveal">
+        <div class="terminal-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="terminal-title">archway — bash</span>
+        </div>
+        <div class="terminal-body">
+          <span class="t-line"><span class="t-g">user@archway</span> <span class="t-g">:~$</span> <span class="t-c">pacman -S vim</span></span>
+          <span class="t-line t-m">resolving dependencies...</span>
+          <span class="t-line t-m">installing packages... <span class="t-g">[ok]</span></span>
+          <span class="t-line t-m">✔ done</span>
+          <span class="t-line"></span>
+          <span class="t-line"><span class="t-g">user@archway</span> <span class="t-g">:~$</span> <span class="t-c">vim --version</span></span>
+          <span class="t-line t-m">VIM — Vi IMproved 9.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>Ты боишься терминала? А зря.</h2>
+      <p class="sec-sub">Терминал — это самый честный интерфейс в мире. Он делает ровно то, что ты ему говоришь. Проблема не в терминале, а в том, что тебя никто не научил говорить на его языке. ArchWay исправляет это.</p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal">
+        <div class="num">96%</div>
+        <div class="lbl">серверов в мире работают на Linux</div>
+        <div class="src">Источник: StatCounter, 2026</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num">3 млн</div>
+        <div class="lbl">Steam Deck продано с 2022 года. Все на Arch Linux</div>
+        <div class="src">Источник: Valve, 2024</div>
+      </div>
+      <div class="stat reveal">
+        <div class="num">10 млн</div>
+        <div class="lbl">разработчиков используют WSL2 (Linux внутри Windows)</div>
+        <div class="src">Источник: Microsoft, 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>Тренажёр-симулятор для Linux</h2>
+    </div>
+    <p class="sec-sub reveal">Как лётный тренажёр позволяет пилоту учиться без риска разбить самолёт, так ArchWay позволяет учиться Linux без риска сломать компьютер. Ты вводишь команду — симулятор выполняет её и показывает результат. Ошибся? Ничего страшного, попробуй снова.</p>
+    <div class="cards">
+      <div class="card reveal">
+        <h3>Безопасная среда</h3>
+        <p>Все команды выполняются в изолированном симуляторе. Ты не можешь удалить системные файлы, сломать загрузку или потерять данные. Учись без страха.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Мгновенная обратная связь</h3>
+        <p>Ввёл команду — сразу увидел результат. Не нужно ждать, не нужно гуглить. Симулятор объясняет, что произошло и почему.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Персональный путь</h3>
+        <p>Алгоритм подбирает задания под твой уровень. Новичок начинает с <span class="g">ls</span> и <span class="g">cd</span>, продвинутый — с <span class="g">systemctl</span> и <span class="g">iptables</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>Три шага до уверенности в Linux</h2>
+    </div>
+    <p class="sec-sub reveal">Каждый шаг простой, но вместе они дают реальную уверенность.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="n">01</div>
+        <h3>Выбери уровень</h3>
+        <p>Новичок / Средний / Продвинутый. Алгоритм подберёт задания под твой текущий уровень. Не знаешь, с чего начать? Пройди короткий тест (5 вопросов).</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">02</div>
+        <h3>Введи команду</h3>
+        <p>Получаешь задание (например, «Создай файл test.txt»). Вводишь команду в терминал-симулятор. Симулятор выполняет её и показывает результат.</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">03</div>
+        <h3>Получи результат и объяснение</h3>
+        <p>Видишь, что произошло. Симулятор объясняет: что делает команда, какие флаги можно использовать, какие ошибки ты мог допустить.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>Не просто тренажёр. Полноценная платформа.</h2>
+    </div>
+    <div class="fcards">
+      <div class="card reveal">
+        <h3>Тренажёр командной строки</h3>
+        <p>Более 200 команд в базе. От базовых (<span class="g">ls</span>, <span class="g">cd</span>, <span class="g">mkdir</span>) до продвинутых (<span class="g">systemctl</span>, <span class="g">iptables</span>, <span class="g">journalctl</span>). Каждая команда — с примерами и пояснениями.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Персональный путь обучения</h3>
+        <p>Алгоритм подбирает задания под твой уровень и темп. Не успеваешь? Замедлим. Идёшь быстро? Ускорим. Никакого «среднего темпа для всех».</p>
+      </div>
+      <div class="card reveal">
+        <h3>Геймификация</h3>
+        <p>Зарабатывай очки опыта за каждое выполненное задание. Получай достижения («Мастер pacman», «Покоритель прав доступа»). Следи за своим прогрессом на дашборде.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Справочник команд</h3>
+        <p>Встроенная энциклопедия всех команд Linux. Поиск, фильтрация по категориям, примеры использования. Всегда под рукой, когда нужно вспомнить синтаксис.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="examples">
+  <div class="container">
+    <div class="sec-head reveal">
+      <h2>Смотри, как это работает</h2>
+      <p class="sec-sub">Реальные команды — реальные задания. Вот три примера того, как ты будешь учиться.</p>
+    </div>
+    <div class="tabs reveal" id="tabs">
+      <button class="tab active" data-tab="files">Файлы</button>
+      <button class="tab" data-tab="rights">Права</button>
+      <button class="tab" data-tab="pkgs">Пакеты</button>
+    </div>
+    <div class="panel active" id="panel-files">
+      <div class="ex reveal">
+        <h3>Файловые операции</h3>
+        <p class="q"><b>Задание:</b> Создай папку <code>my_project</code> и перейди в неё.</p>
+        <pre>$ mkdir my_project
+$ cd my_project
+~/my_project $</pre>
+        <p class="ex-pl"><b>Объяснение:</b> <code>mkdir</code> создаёт директорию, <code>cd</code> меняет текущую директорию. Флаг <code>-p</code> в <code>mkdir -p a/b/c</code> создаст всю цепочку папок.</p>
+      </div>
+    </div>
+    <div class="panel" id="panel-rights">
+      <div class="ex reveal">
+        <h3>Права доступа</h3>
+        <p class="q"><b>Задание:</b> Сделай скрипт <code>script.sh</code> исполняемым.</p>
+        <pre>$ chmod 755 script.sh
+$ ls -l script.sh
+-rwxr-xr-x 1 user group 123 Dec 9 12:00 script.sh</pre>
+        <p class="ex-pl"><b>Объяснение:</b> <code>chmod 755</code> даёт владельцу полный доступ (чтение/запись/выполнение), остальным — чтение и выполнение. Альтернатива: <code>chmod u+x script.sh</code>.</p>
+      </div>
+    </div>
+    <div class="panel" id="panel-pkgs">
+      <div class="ex reveal">
+        <h3>Пакетный менеджер (Arch Linux)</h3>
+        <p class="q"><b>Задание:</b> Установи текстовый редактор <code>vim</code>.</p>
+        <pre>$ pacman -S vim
+resolving dependencies... done
+installing packages... done
+
+$ vim --version
+VIM — Vi IMproved 9.0</pre>
+        <p class="ex-pl"><b>Объяснение:</b> <code>pacman -S</code> устанавливает пакет. Флаг <code>-Syu</code> обновляет всю систему. <code>yay -S package</code> — то же самое, но через AUR-помощник yay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2>Начни свой путь в Linux прямо сейчас</h2>
+      <p class="lead" style="margin:0 auto 28px;max-width:520px">Введи первую команду. Бесплатно, без регистрации, без риска.</p>
+      <form id="cmd-form" novalidate>
+        <textarea class="input" id="cmd" placeholder="Введи команду, например: ls -la" required></textarea>
+        <button class="btn btn-p cta-btn" type="submit">Выполнить</button>
+        <div class="form-note">5 уроков в день — бесплатно · Без регистрации на первый урок · Без SMS и звонков</div>
+        <div class="form-err" id="form-err">Введите команду, например: ls -la</div>
+      </form>
+      <div class="limits reveal">
+        <p>ArchWay — это тренажёр-симулятор, а не реальная система. Он помогает освоить базовые команды и почувствовать уверенность, но настоящая практика на реальном компьютере всё равно нужна. Используй ArchWay как первый шаг, а не как замену реальному опыту.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 «ArchWay», учебный проект. Научная база: MIT 2021, Stanford 2020, Coursera 2022.</p>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("visible");io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const tabs=document.querySelectorAll(".tab");
+tabs.forEach(t=>t.addEventListener("click",()=>{
+  tabs.forEach(x=>x.classList.toggle("active",x===t));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+t.dataset.tab));
+}));
+const form=document.getElementById("cmd-form");
+const ta=document.getElementById("cmd");
+const err=document.getElementById("form-err");
+form.addEventListener("submit",e=>{e.preventDefault();if(!ta.value.trim()){err.style.display="block"}});
+document.getElementById("burger").addEventListener("click",()=>{document.getElementById("nav").classList.toggle("open")});
+document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>{document.getElementById("nav").classList.remove("open")}));
+</script>
+</body>
+</html>
